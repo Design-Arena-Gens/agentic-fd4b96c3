@@ -1,0 +1,93 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121a2a;
+  --text: #e8eefc;
+  --muted: #9fb0d0;
+  --accent: #6ea8fe;
+  --accent-2: #33d6a6;
+  --danger: #ff6b6b;
+  --border: #26324a;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.nav a.brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text);
+  text-decoration: none;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+@media (max-width: 900px) {
+  .col-4, .col-6, .col-8, .col-12 { grid-column: span 12; }
+}
+.muted { color: var(--muted); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.05));
+  color: var(--text);
+  cursor: pointer;
+}
+.btn.primary { border-color: #2853a6; background: linear-gradient(180deg, #1c3d7a, #122851); }
+.btn.success { border-color: #1c7e66; background: linear-gradient(180deg, #1e614f, #0f3c31); }
+.btn.danger { border-color: #8a2f2f; background: linear-gradient(180deg, #5a2222, #3a1616); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.input, .select, .textarea {
+  width: 100%;
+  background: #0c1323;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.stack { display: grid; gap: 10px; }
+.stack-md { display: grid; gap: 14px; }
+.stack-lg { display: grid; gap: 20px; }
+.kbd {
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #0c1323;
+  color: var(--muted);
+  font-size: 12px;
+}
+
